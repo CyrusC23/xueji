@@ -1,8 +1,7 @@
-学迹 PWA 部署说明
-
-1. 将本目录所有文件原样上传到支持 HTTPS 的静态网站空间（如 GitHub Pages、Cloudflare Pages）。保持 assets 目录结构。无需后端。
-2. 打开 HTTPS 网页，Android Chrome 菜单中选择安装应用/添加到主屏幕；iOS Safari 分享菜单中选择添加到主屏幕。首次联网打开并完成缓存后，可离线启动。
-3. 本地测试：在本目录运行 python -m http.server 8000，然后访问 http://localhost:8000。直接双击 HTML 不支持 Service Worker。
-4. 数据仍使用原来的 localStorage。APK 与浏览器、不同域名间不会自动共享数据，请在原应用导出备份后在 PWA 导入。清理网站数据可能删除成绩。
-5. 更新时替换全部文件，并更新 sw.js 中的 CACHE 版本号。关闭所有应用窗口后重新打开以激活新 worker。
-6. 图标沿用 APK 原始标志，安装名称使用学迹；页面内原名分迹未修改。
+学迹 PWA 安装修复版
+所有文件均在同一级目录，不要创建 assets 子目录。
+上传全部文件到同一个 HTTPS 网站目录，打开 index.html 或网站目录首页。
+确保 manifest.webmanifest 返回 JSON（application/manifest+json 或 application/json），sw.js 返回 JavaScript，而非网站的 HTML 回退页。
+Android Chrome：菜单 → 安装应用/添加到主屏幕。iOS Safari：分享 → 添加到主屏幕，若有“作为网页 App 打开”选项请开启。
+更新旧版时覆盖同名文件，刷新页面，关闭旧应用窗口并重新打开。不要清除网站数据，以免丢失成绩。建议先导出备份。
+首次联网加载完成后可离线运行。file:// 和普通非 localhost HTTP 不支持 Service Worker。

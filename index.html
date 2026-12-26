@@ -9,10 +9,10 @@
   <script>
     (()=>{try{const raw=localStorage.getItem('score-atlas-v6')||localStorage.getItem('score-atlas-v5')||localStorage.getItem('score-atlas-v4');const data=raw?JSON.parse(raw):null;const pref=data?.settings?.theme||'system';const dark=pref==='dark'||(pref==='system'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.theme=dark?'dark':'light';document.documentElement.dataset.themePref=pref;}catch(_){}})();
   </script>
-  <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+  <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <link rel="manifest" href="manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="assets/icon-180.png" />
-  <link rel="icon" type="image/png" sizes="32x32" href="assets/icon-32.png" />
+  <link rel="apple-touch-icon" href="icon-180.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icon-32.png" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="学迹" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -1282,12 +1282,20 @@ html[data-theme="dark"] #modalBackdrop::before{background:rgba(0,0,0,.46)}
 </style><style>
 .atlas-backup-panel{margin-bottom:16px}.atlas-backup-panel .setting-block{padding:0;background:none;border:0}.atlas-backup-panel .toolbar{display:flex;flex-wrap:wrap;gap:10px}.atlas-backup-panel .toolbar button{flex:1;min-width:120px}.atlas-settings-fold>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;font-size:18px;font-weight:700;min-height:32px;-webkit-tap-highlight-color:transparent}.atlas-settings-fold>summary::-webkit-details-marker{display:none}.atlas-settings-fold>summary:after{content:'';width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;opacity:.55;transform:rotate(45deg);transition:transform 220ms ease;margin-right:5px}.atlas-settings-fold[open]>summary:after{transform:rotate(225deg)}.atlas-settings-body{padding-top:16px}.atlas-settings-fold[open]>.atlas-settings-body{animation:atlasSettingsReveal 200ms ease-out both}@keyframes atlasSettingsReveal{from{opacity:.65;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){.atlas-settings-fold>summary:after{transition:none}.atlas-settings-fold[open]>.atlas-settings-body{animation:none}}
 </style>
-<style>.rank-toolbar{position:relative;display:flex;justify-content:flex-end;margin:4px 0 8px;z-index:5}.rank-toggle{display:flex;align-items:center;gap:7px;border:0;background:var(--panel-soft);color:var(--ink);font:inherit;font-size:12px;font-weight:650;border-radius:12px;padding:9px 12px;transition:transform .18s}.rank-toggle:active{transform:scale(.97)}.rank-count{color:var(--muted)}.rank-arrow{transition:transform .22s}.rank-toggle[aria-expanded=true] .rank-arrow{transform:rotate(180deg)}.rank-pop{position:absolute;right:0;top:calc(100% + 6px);width:min(230px,100%);padding:8px;background:var(--panel);border-radius:16px;box-shadow:0 8px 28px #0003;animation:rankMenuIn .2s ease-out;transform-origin:top right}.rank-pop[hidden],.rank-chart-info[hidden]{display:none!important}.rank-pop .rank-layer-picker{grid-template-columns:1fr 1fr;margin:0}.rank-pop .rank-layer-picker button{font-size:12px;min-height:40px}.rank-plot{position:relative}.rank-chart-info{position:static;width:100%;min-height:48px;box-sizing:border-box;padding:10px 12px;margin:6px 0;border-radius:13px;background:var(--panel-soft);box-shadow:none;pointer-events:none;font-size:12px;animation:rankBelowIn .16s ease-out}.rank-chart-info strong{margin-bottom:4px}@keyframes rankBelowIn{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}.rank-hint{font-size:11px;color:var(--muted);text-align:center;padding:4px 0 8px}.rank-series{transform-box:view-box}.rank-enter{animation:none!important}@keyframes rankMenuIn{from{opacity:0;transform:translateY(-5px) scale(.97)}to{opacity:1;transform:none}}@keyframes rankTipIn{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.rank-pop,.rank-chart-info{animation:none}}</style></head>
+<style>.rank-toolbar{position:relative;display:flex;justify-content:flex-end;margin:4px 0 8px;z-index:5}.rank-toggle{display:flex;align-items:center;gap:7px;border:0;background:var(--panel-soft);color:var(--ink);font:inherit;font-size:12px;font-weight:650;border-radius:12px;padding:9px 12px;transition:transform .18s}.rank-toggle:active{transform:scale(.97)}.rank-count{color:var(--muted)}.rank-arrow{transition:transform .22s}.rank-toggle[aria-expanded=true] .rank-arrow{transform:rotate(180deg)}.rank-pop{position:absolute;right:0;top:calc(100% + 6px);width:min(230px,100%);padding:8px;background:var(--panel);border-radius:16px;box-shadow:0 8px 28px #0003;animation:rankMenuIn .2s ease-out;transform-origin:top right}.rank-pop[hidden],.rank-chart-info[hidden]{display:none!important}.rank-pop .rank-layer-picker{grid-template-columns:1fr 1fr;margin:0}.rank-pop .rank-layer-picker button{font-size:12px;min-height:40px}.rank-plot{position:relative}.rank-chart-info{position:static;width:100%;min-height:48px;box-sizing:border-box;padding:10px 12px;margin:6px 0;border-radius:13px;background:var(--panel-soft);box-shadow:none;pointer-events:none;font-size:12px;animation:rankBelowIn .16s ease-out}.rank-chart-info strong{margin-bottom:4px}@keyframes rankBelowIn{from{opacity:.55;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}.rank-hint{font-size:11px;color:var(--muted);text-align:center;padding:4px 0 8px}.rank-series{transform-box:view-box}.rank-enter{animation:none!important}@keyframes rankMenuIn{from{opacity:0;transform:translateY(-5px) scale(.97)}to{opacity:1;transform:none}}@keyframes rankTipIn{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:reduce){.rank-pop,.rank-chart-info{animation:none}}</style><script>
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js', {scope:'./', updateViaCache:'none'})
+      .catch(error => console.error('[学迹 PWA] Service Worker registration failed:', error));
+  });
+}
+</script>
+</head>
 <body>
   <div id="appShell" class="app-shell">
     <aside class="sidebar" aria-label="主导航">
       <div class="brand">
-        <span class="brand-mark"><img src="assets/logo.svg" alt="" class="brand-logo" /></span>
+        <span class="brand-mark"><img src="logo.svg" alt="" class="brand-logo" /></span>
         <div class="brand-copy">
           <div class="brand-name">分迹</div>
           <div class="brand-subtitle">Score Atlas</div>
@@ -2821,9 +2829,7 @@ html[data-theme="dark"] #modalBackdrop::before{background:rgba(0,0,0,.46)}
   bindGlobalEvents();
   renderHome();
   enhanceSelects(document);
-  if ('serviceWorker' in navigator && window.isSecureContext) {
-    navigator.serviceWorker.register('./sw.js').catch(()=>{});
-  }
+
 })();
 
 
